@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -188,15 +188,15 @@
 
         <div class="invite-benefits">
           <div class="invite-benefit">
-            <span>✓</span>
+            <span>âœ“</span>
             Connect and chat with people
           </div>
           <div class="invite-benefit">
-            <span>✓</span>
+            <span>âœ“</span>
             Discover nearby people and activities
           </div>
           <div class="invite-benefit">
-            <span>✓</span>
+            <span>âœ“</span>
             Explore listings and opportunities
           </div>
         </div>
@@ -207,7 +207,7 @@
             id="getAppButton"
             href="../#download"
           >
-            Get LinkAll <span aria-hidden="true">→</span>
+            Get LinkAll <span aria-hidden="true">â†’</span>
           </a>
 
           <button
@@ -220,13 +220,13 @@
         </div>
 
         <p class="invite-status" id="inviteStatus" role="status" aria-live="polite">
-          Checking official app availability…
+          Checking official app availabilityâ€¦
         </p>
       </section>
     </main>
 
     <footer class="invite-footer">
-      © <span id="year"></span> LinkAll. Connect. Discover. Experience More.
+      Â© <span id="year"></span> LinkAll. Connect. Discover. Experience More.
     </footer>
   </div>
 
@@ -242,28 +242,12 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    async function checkOfficialRelease() {
-      try {
-        const response = await fetch(APP_DOWNLOAD_URL, {
-          method: "HEAD",
-          cache: "no-store"
-        });
-        if (!response.ok) {
-          throw new Error("Official APK is not available.");
-        }
+    getAppButton.href = APP_DOWNLOAD_URL;
+getAppButton.setAttribute("download", "LinkAll.apk");
 
-        getAppButton.href = APP_DOWNLOAD_URL;
-        getAppButton.setAttribute("download", "LinkAll.apk");
-        inviteStatus.textContent = `Official Android release available · Version ${APP_VERSION}`;
-      } catch {
-        getAppButton.href = "../#download";
-        getAppButton.removeAttribute("download");
-        inviteStatus.textContent =
-          "The official Android release is not available yet. Check back soon.";
-      }
-    }
-
-    copyInviteButton.addEventListener("click", async () => {
+inviteStatus.textContent =
+    `Download LinkAll for Android · Version ${APP_VERSION}`;
+copyInviteButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
         copyInviteButton.textContent = "Invitation link copied";
@@ -277,3 +261,4 @@
   </script>
 </body>
 </html>
+

@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 
 const APP_DOWNLOAD_URL = "./downloads/linkall.apk";
 const APP_VERSION = "1.0.0+1";
@@ -29,34 +29,13 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
-async function checkOfficialRelease() {
-    try {
-        const response = await fetch(APP_DOWNLOAD_URL, {
-            method: "HEAD",
-            cache: "no-store"
-        });
+downloadButton.href = APP_DOWNLOAD_URL;
+downloadButton.setAttribute("download", "LinkAll.apk");
+downloadButton.removeAttribute("aria-disabled");
 
-        if (!response.ok) {
-            throw new Error("APK not available.");
-        }
+downloadStatus.textContent =
+    "Download LinkAll for Android.";
 
-        downloadButton.href = APP_DOWNLOAD_URL;
-        downloadButton.setAttribute("download", "LinkAll.apk");
-        downloadButton.removeAttribute("aria-disabled");
+downloadMeta.textContent =
+    `Android app · Version ${APP_VERSION}`;
 
-        downloadStatus.textContent = "The official Android release is ready.";
-        downloadMeta.textContent = `Android app · Version ${APP_VERSION}`;
-    } catch {
-        downloadButton.removeAttribute("href");
-        downloadButton.removeAttribute("download");
-        downloadButton.setAttribute("aria-disabled", "true");
-
-        downloadStatus.textContent =
-            "The official Android release is being prepared. Downloads will be available here soon.";
-
-        downloadMeta.textContent =
-            `Android app · Version ${APP_VERSION} · Release pending`;
-    }
-}
-
-checkOfficialRelease();
