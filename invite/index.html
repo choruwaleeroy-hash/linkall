@@ -8,9 +8,12 @@
   <meta property="og:title" content="You're invited to LinkAll">
   <meta property="og:description" content="Join LinkAll to connect, discover and experience more.">
   <meta property="og:type" content="website">
+
   <title>You're invited to LinkAll</title>
+
   <link rel="icon" type="image/png" href="../assets/linkall_logo.png">
   <link rel="stylesheet" href="../styles.css">
+
   <style>
     .invite-page {
       min-height: 100vh;
@@ -155,15 +158,29 @@
     }
 
     @media (max-width: 520px) {
-      .invite-main { padding: 35px 0; }
-      .invite-card { padding: 38px 23px; }
-      .invite-logo { width: 76px; height: 76px; }
-      .invite-card h1 { letter-spacing: -1.5px; }
+      .invite-main {
+        padding: 35px 0;
+      }
+
+      .invite-card {
+        padding: 38px 23px;
+      }
+
+      .invite-logo {
+        width: 76px;
+        height: 76px;
+      }
+
+      .invite-card h1 {
+        letter-spacing: -1.5px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="invite-page">
+
     <header class="invite-header">
       <nav class="container" aria-label="Main navigation">
         <a href="../" class="brand" aria-label="LinkAll home">
@@ -175,11 +192,18 @@
 
     <main class="invite-main">
       <section class="invite-card" aria-labelledby="inviteTitle">
-        <img class="invite-logo" src="../assets/linkall_logo.png" alt="LinkAll">
+
+        <img
+          class="invite-logo"
+          src="../assets/linkall_logo.png"
+          alt="LinkAll"
+        >
 
         <div class="invite-eyebrow">YOU'RE INVITED</div>
 
-        <h1 id="inviteTitle">Your world is closer with <span>LinkAll.</span></h1>
+        <h1 id="inviteTitle">
+          Your world is closer with <span>LinkAll.</span>
+        </h1>
 
         <p class="invite-description">
           Join LinkAll to connect with people, discover what's happening
@@ -187,27 +211,33 @@
         </p>
 
         <div class="invite-benefits">
+
           <div class="invite-benefit">
-            <span>âœ“</span>
+            <span aria-hidden="true">&#10003;</span>
             Connect and chat with people
           </div>
+
           <div class="invite-benefit">
-            <span>âœ“</span>
+            <span aria-hidden="true">&#10003;</span>
             Discover nearby people and activities
           </div>
+
           <div class="invite-benefit">
-            <span>âœ“</span>
+            <span aria-hidden="true">&#10003;</span>
             Explore listings and opportunities
           </div>
+
         </div>
 
         <div class="invite-actions">
+
           <a
             class="button button-primary"
             id="getAppButton"
-            href="../#download"
+            href="../downloads/linkall.apk"
+            download="LinkAll.apk"
           >
-            Get LinkAll <span aria-hidden="true">â†’</span>
+            Get LinkAll <span aria-hidden="true">&#8594;</span>
           </a>
 
           <button
@@ -217,49 +247,78 @@
           >
             Copy this invitation link
           </button>
+
         </div>
 
-        <p class="invite-status" id="inviteStatus" role="status" aria-live="polite">
-          Checking official app availabilityâ€¦
+        <p
+          class="invite-status"
+          id="inviteStatus"
+          role="status"
+          aria-live="polite"
+        >
+          Download LinkAll for Android.
         </p>
+
       </section>
     </main>
 
     <footer class="invite-footer">
-      Â© <span id="year"></span> LinkAll. Connect. Discover. Experience More.
+      &#169; <span id="year"></span> LinkAll. Connect. Discover. Experience More.
     </footer>
+
   </div>
 
   <script>
     "use strict";
 
-    const APP_DOWNLOAD_URL = "../downloads/linkall.apk";
     const APP_VERSION = "1.0.0+1";
 
     const getAppButton = document.getElementById("getAppButton");
     const inviteStatus = document.getElementById("inviteStatus");
     const copyInviteButton = document.getElementById("copyInviteButton");
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-    getAppButton.href = APP_DOWNLOAD_URL;
-getAppButton.setAttribute("download", "LinkAll.apk");
+    inviteStatus.textContent =
+      `Download LinkAll for Android · Version ${APP_VERSION}`;
 
-inviteStatus.textContent =
-    `Download LinkAll for Android · Version ${APP_VERSION}`;
-copyInviteButton.addEventListener("click", async () => {
+    async function copyInvitationLink() {
+      const invitationUrl = new URL("./", window.location.href).href;
+
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(invitationUrl);
+        } else {
+          const temporaryInput = document.createElement("textarea");
+
+          temporaryInput.value = invitationUrl;
+          temporaryInput.setAttribute("readonly", "");
+          temporaryInput.style.position = "absolute";
+          temporaryInput.style.left = "-9999px";
+
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+
+          const copied = document.execCommand("copy");
+          temporaryInput.remove();
+
+          if (!copied) {
+            throw new Error("Clipboard copy failed.");
+          }
+        }
+
         copyInviteButton.textContent = "Invitation link copied";
-      } catch {
         inviteStatus.textContent =
-          "Copy is unavailable in this browser. You can copy the page address from your browser bar.";
+          "Share this link with friends to invite them to LinkAll.";
+
+      } catch (error) {
+        inviteStatus.textContent =
+          "Unable to copy automatically. Please copy the page address from your browser.";
       }
-    });
+    }
 
-
+    copyInviteButton.addEventListener("click", copyInvitationLink);
   </script>
 </body>
 </html>
-
-
