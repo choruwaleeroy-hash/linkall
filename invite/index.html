@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1898F0">
+  <meta name="description" content="You've been invited to LinkAll. Connect with people, discover nearby activities and explore new opportunities.">
+  <meta property="og:title" content="You're invited to LinkAll">
+  <meta property="og:description" content="Join LinkAll to connect, discover and experience more.">
+  <meta property="og:type" content="website">
+  <title>You're invited to LinkAll</title>
+  <link rel="icon" type="image/png" href="../assets/linkall_logo.png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .invite-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 50% 5%, rgba(24,152,240,.10), transparent 45%),
+        #F7FAFD;
+    }
+
+    .invite-header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #E8EEF5;
+      background: rgba(255,255,255,.94);
+    }
+
+    .invite-main {
+      flex: 1;
+      width: min(100% - 36px, 560px);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 65px 0;
+    }
+
+    .invite-card {
+      width: 100%;
+      padding: 48px 42px;
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid #E8EEF5;
+      border-radius: 24px;
+      box-shadow: 0 22px 65px rgba(31,75,115,.08);
+    }
+
+    .invite-logo {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(24,152,240,.16);
+    }
+
+    .invite-eyebrow {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 8px 13px;
+      color: #087DD0;
+      background: #EAF6FF;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .invite-card h1 {
+      margin: 19px 0 13px;
+      color: #172337;
+      font-size: clamp(34px, 7vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+    }
+
+    .invite-card h1 span {
+      color: #1898F0;
+    }
+
+    .invite-description {
+      max-width: 410px;
+      margin: 0 auto;
+      color: #69778A;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .invite-benefits {
+      display: grid;
+      gap: 12px;
+      margin: 30px 0;
+      padding: 20px;
+      text-align: left;
+      background: #F7FAFD;
+      border: 1px solid #EDF2F7;
+      border-radius: 14px;
+    }
+
+    .invite-benefit {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #536176;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .invite-benefit span {
+      display: grid;
+      place-items: center;
+      flex: 0 0 25px;
+      width: 25px;
+      height: 25px;
+      color: #087DCE;
+      background: #E3F3FF;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .invite-actions {
+      display: grid;
+      gap: 11px;
+    }
+
+    .invite-actions .button {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .invite-secondary {
+      color: #536176;
+      background: #FFFFFF;
+      border: 1px solid #DCE6F0 !important;
+    }
+
+    .invite-status {
+      min-height: 20px;
+      margin: 16px 0 0;
+      color: #8290A1;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .invite-footer {
+      padding: 22px 18px;
+      color: #95A1AF;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .invite-main { padding: 35px 0; }
+      .invite-card { padding: 38px 23px; }
+      .invite-logo { width: 76px; height: 76px; }
+      .invite-card h1 { letter-spacing: -1.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="invite-page">
+    <header class="invite-header">
+      <nav class="container" aria-label="Main navigation">
+        <a href="../" class="brand" aria-label="LinkAll home">
+          <img src="../assets/linkall_logo.png" alt="LinkAll logo">
+          <span>LinkAll</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="invite-main">
+      <section class="invite-card" aria-labelledby="inviteTitle">
+        <img class="invite-logo" src="../assets/linkall_logo.png" alt="LinkAll">
+
+        <div class="invite-eyebrow">YOU'RE INVITED</div>
+
+        <h1 id="inviteTitle">Your world is closer with <span>LinkAll.</span></h1>
+
+        <p class="invite-description">
+          Join LinkAll to connect with people, discover what's happening
+          around you, share moments and explore new opportunities.
+        </p>
+
+        <div class="invite-benefits">
+          <div class="invite-benefit">
+            <span>✓</span>
+            Connect and chat with people
+          </div>
+          <div class="invite-benefit">
+            <span>✓</span>
+            Discover nearby people and activities
+          </div>
+          <div class="invite-benefit">
+            <span>✓</span>
+            Explore listings and opportunities
+          </div>
+        </div>
+
+        <div class="invite-actions">
+          <a
+            class="button button-primary"
+            id="getAppButton"
+            href="../#download"
+          >
+            Get LinkAll <span aria-hidden="true">→</span>
+          </a>
+
+          <button
+            class="button invite-secondary"
+            id="copyInviteButton"
+            type="button"
+          >
+            Copy this invitation link
+          </button>
+        </div>
+
+        <p class="invite-status" id="inviteStatus" role="status" aria-live="polite">
+          Checking official app availability…
+        </p>
+      </section>
+    </main>
+
+    <footer class="invite-footer">
+      © <span id="year"></span> LinkAll. Connect. Discover. Experience More.
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+
+    const APP_DOWNLOAD_URL = "../downloads/linkall.apk";
+    const APP_VERSION = "1.0.0+1";
+
+    const getAppButton = document.getElementById("getAppButton");
+    const inviteStatus = document.getElementById("inviteStatus");
+    const copyInviteButton = document.getElementById("copyInviteButton");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    async function checkOfficialRelease() {
+      try {
+        const response = await fetch(APP_DOWNLOAD_URL, {
+          method: "HEAD",
+          cache: "no-store"
+        });
+
+        const contentType = response.headers.get("content-type") || "";
+        const isApk = contentType.includes("application/vnd.android.package-archive") ||
+          contentType.includes("application/octet-stream");
+
+        if (!response.ok || !isApk) {
+          throw new Error("Official APK is not available.");
+        }
+
+        getAppButton.href = APP_DOWNLOAD_URL;
+        getAppButton.setAttribute("download", "LinkAll.apk");
+        inviteStatus.textContent = `Official Android release available · Version ${APP_VERSION}`;
+      } catch {
+        getAppButton.href = "../#download";
+        getAppButton.removeAttribute("download");
+        inviteStatus.textContent =
+          "The official Android release is not available yet. Check back soon.";
+      }
+    }
+
+    copyInviteButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyInviteButton.textContent = "Invitation link copied";
+      } catch {
+        inviteStatus.textContent =
+          "Copy is unavailable in this browser. You can copy the page address from your browser bar.";
+      }
+    });
+
+    checkOfficialRelease();
+  </script>
+</body>
+</html>
