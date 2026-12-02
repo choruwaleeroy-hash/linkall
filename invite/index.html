@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -248,12 +248,7 @@
           method: "HEAD",
           cache: "no-store"
         });
-
-        const contentType = response.headers.get("content-type") || "";
-        const isApk = contentType.includes("application/vnd.android.package-archive") ||
-          contentType.includes("application/octet-stream");
-
-        if (!response.ok || !isApk) {
+        if (!response.ok) {
           throw new Error("Official APK is not available.");
         }
 
