@@ -229,26 +229,3 @@ button { font: inherit; }
   outline-offset: 3px;
 }
 
-
-/* Download statistics */
-.download-count {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-top: 19px;
-}
-
-.download-count-number {
-    color: #FFFFFF;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
-
-.download-count-label {
-    color: #D3EDFF;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
