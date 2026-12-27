@@ -3,6 +3,9 @@
 const APP_VERSION = "1.0.0+1";
 const APK_URL = "/downloads/linkall.apk";
 
+const SUPABASE_URL = "https://gkpeewaigjowoxywkefx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_qhyFYJZSDya6DSMCOdTn6w_rQNOUl2B";
+
 const downloadButton = document.getElementById("downloadButton");
 const downloadStatus = document.getElementById("downloadStatus");
 const downloadMeta = document.getElementById("downloadMeta");
@@ -31,31 +34,52 @@ navLinks.querySelectorAll("a").forEach(link => {
 });
 
 function displayDownloadCount(count) {
+    if (!Number.isSafeInteger(count) || count < 0) {
+        throw new Error("Invalid download count returned by Supabase");
+    }
+
     downloadCount.textContent =
         `${new Intl.NumberFormat().format(count)} downloads`;
 }
 
+async function callSupabaseRpc(functionName) {
+    const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/rpc/${functionName}`,
+        {
+            method: "POST",
+            headers: {
+                "apikey": SUPABASE_PUBLISHABLE_KEY,
+                "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+                "Content-Type": "application/json"
+            },
+            body: "{}",
+            cache: "no-store"
+        }
+    );
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(
+            `Supabase ${functionName} failed (${response.status}): ${errorText}`
+        );
+    }
+
+    const result = await response.json();
+    const count = Number(result);
+
+    if (!Number.isSafeInteger(count) || count < 0) {
+        throw new Error("Supabase returned an invalid download count");
+    }
+
+    return count;
+}
+
 async function loadDownloadCount() {
     try {
-        const response = await fetch("/api/download-count", {
-            method: "GET",
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error("Unable to load download count");
-        }
-
-        const data = await response.json();
-
-        if (!Number.isSafeInteger(data.totalDownloads) ||
-            data.totalDownloads < 0) {
-            throw new Error("Invalid download count");
-        }
-
-        displayDownloadCount(data.totalDownloads);
+        const count = await callSupabaseRpc("get_app_download_count");
+        displayDownloadCount(count);
     } catch (error) {
-        console.error("Download count:", error);
+        console.error("Download count loading error:", error);
         downloadCount.textContent = "Download count unavailable";
     }
 }
@@ -79,28 +103,18 @@ downloadButton.addEventListener("click", async event => {
     downloadStatus.textContent = "Preparing your download...";
 
     try {
-        const response = await fetch("/api/download", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: "{}"
-        });
-
-        if (!response.ok) {
-            throw new Error("Unable to register download");
+        try {
+            const updatedCount = await callSupabaseRpc("record_app_download");
+            displayDownloadCount(updatedCount);
+            downloadStatus.textContent =
+                "Your LinkAll download is starting.";
+        } catch (counterError) {
+            console.error("Download counter update error:", counterError);
+            downloadStatus.textContent =
+                "Download starting. The download count could not be updated.";
         }
 
-        const data = await response.json();
-
-        if (!data.success || data.downloadUrl !== APK_URL) {
-            throw new Error("Invalid download response");
-        }
-
-        displayDownloadCount(data.totalDownloads);
-        downloadStatus.textContent = "Your LinkAll download is starting.";
-
-        window.location.assign(data.downloadUrl);
+        window.location.assign(APK_URL);
     } catch (error) {
         console.error("Download error:", error);
         downloadStatus.textContent =
