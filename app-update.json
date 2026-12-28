@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "latestVersion": "1.0.2",
+  "latestBuildNumber": 3,
+  "minimumSupportedBuildNumber": 1,
+  "apkUrl": "https://linkallapp.vercel.app/downloads/linkall.apk",
+  "releaseNotes": [
+    "Added automatic in-app update notifications.",
+    "Improved app update handling.",
+    "General app improvements and stability."
+  ]
+}

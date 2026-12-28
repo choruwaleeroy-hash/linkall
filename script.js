@@ -1,7 +1,7 @@
-﻿"use strict";
+"use strict";
 
-const APP_DOWNLOAD_URL = "./downloads/linkall.apk";
-const APP_VERSION = "1.0.0+1";
+const DEFAULT_DOWNLOAD_URL = "./downloads/linkall.apk";
+const UPDATE_MANIFEST_URL = "./app-update.json";
 
 const downloadButton = document.getElementById("downloadButton");
 const downloadStatus = document.getElementById("downloadStatus");
@@ -29,13 +29,73 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
-downloadButton.href = APP_DOWNLOAD_URL;
-downloadButton.setAttribute("download", "LinkAll.apk");
-downloadButton.removeAttribute("aria-disabled");
+function configureDownload(url, versionText) {
+    downloadButton.href = url;
+    downloadButton.setAttribute("download", "LinkAll.apk");
+    downloadButton.removeAttribute("aria-disabled");
 
-downloadStatus.textContent =
-    "Download LinkAll for Android.";
+    downloadStatus.textContent = "Download LinkAll for Android.";
+    downloadMeta.textContent = versionText;
+}
 
-downloadMeta.textContent =
-    `Android app · Version ${APP_VERSION}`;
+async function loadLatestAppRelease() {
+    configureDownload(
+        DEFAULT_DOWNLOAD_URL,
+        "Android app - Checking latest version..."
+    );
 
+    try {
+        const manifestUrl = new URL(
+            UPDATE_MANIFEST_URL,
+            window.location.href
+        );
+
+        manifestUrl.searchParams.set("_", Date.now().toString());
+
+        const response = await fetch(manifestUrl.toString(), {
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json",
+                "Cache-Control": "no-cache"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Update manifest request failed.");
+        }
+
+        const release = await response.json();
+
+        if (
+            release.enabled !== true ||
+            typeof release.latestVersion !== "string" ||
+            !Number.isInteger(Number(release.latestBuildNumber)) ||
+            typeof release.apkUrl !== "string"
+        ) {
+            throw new Error("Update manifest is invalid.");
+        }
+
+        const apkUrl = new URL(
+            release.apkUrl,
+            window.location.href
+        );
+
+        if (apkUrl.protocol !== "https:") {
+            throw new Error("APK download must use HTTPS.");
+        }
+
+        configureDownload(
+            apkUrl.toString(),
+            `Android app - Version ${release.latestVersion}`
+        );
+    } catch (error) {
+        console.error("Could not load the latest LinkAll release:", error);
+
+        configureDownload(
+            DEFAULT_DOWNLOAD_URL,
+            "Android app - Version information unavailable"
+        );
+    }
+}
+
+loadLatestAppRelease();
