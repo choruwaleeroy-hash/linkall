@@ -1,0 +1,14 @@
+﻿[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.linkall.app",
+      "sha256_cert_fingerprints": [
+        "9C:94:14:EC:61:B0:05:DA:17:7D:C3:CB:48:74:21:46:CD:91:C5:84:0F:11:2C:D9:D0:36:EF:D0:46:AA:89:93"
+      ]
+    }
+  }
+]

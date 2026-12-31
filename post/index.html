@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1898F0">
+
+  <meta name="description"
+        content="Someone shared a post with you on LinkAll. Open LinkAll to view it and connect with your world.">
+
+  <meta property="og:title" content="A post was shared with you on LinkAll">
+  <meta property="og:description"
+        content="Open LinkAll to view this shared post and connect with your world.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/linkall_logo.png">
+  <meta property="og:url" content="">
+
+  <title>Shared post | LinkAll</title>
+
+  <link rel="icon" href="/assets/linkall_logo.png">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #F5F9FD;
+      color: #172337;
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 38px 28px;
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid #E5EDF5;
+      border-radius: 22px;
+      box-shadow: 0 18px 55px rgba(31, 75, 115, .08);
+    }
+
+    .logo {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 18px;
+    }
+
+    h1 {
+      margin: 24px 0 10px;
+      font-size: 27px;
+      letter-spacing: -.8px;
+    }
+
+    p {
+      color: #69778A;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .primary {
+      color: #FFFFFF;
+      background: #1898F0;
+    }
+
+    .secondary {
+      color: #2678B8;
+      background: #EDF7FF;
+    }
+
+    .status {
+      min-height: 20px;
+      margin-top: 18px;
+      color: #8996A5;
+      font-size: 12px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #A0AAB7;
+      font-size: 11px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <img class="logo" src="/assets/linkall_logo.png" alt="LinkAll">
+
+    <h1>Someone shared a post with you.</h1>
+
+    <p>
+      Open LinkAll to view the shared post, join the conversation
+      and discover more connections.
+    </p>
+
+    <a id="openApp" class="button primary" href="#">
+      Open in LinkAll
+    </a>
+
+    <a class="button secondary" href="/downloads/linkall.apk">
+      Download LinkAll for Android
+    </a>
+
+    <div id="status" class="status">
+      Preparing your shared post...
+    </div>
+
+    <div class="footer">
+      Your world. More connected.
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const segments = window.location.pathname
+        .split("/")
+        .filter(Boolean);
+
+      const postId = segments.length === 2 &&
+                     segments[0] === "post"
+        ? segments[1]
+        : "";
+
+      const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+      const openButton = document.getElementById("openApp");
+      const status = document.getElementById("status");
+
+      if (!uuidPattern.test(postId)) {
+        openButton.removeAttribute("href");
+        openButton.style.opacity = "0.5";
+        openButton.style.pointerEvents = "none";
+        status.textContent = "This shared post link is invalid.";
+        return;
+      }
+
+      const currentUrl = window.location.origin +
+                         "/post/" +
+                         encodeURIComponent(postId);
+
+      openButton.href = currentUrl;
+
+      document.querySelector('meta[property="og:url"]')
+        .setAttribute("content", currentUrl);
+
+      status.textContent =
+        "If LinkAll is installed, open this link in the app.";
+
+      document.title = "Shared post | LinkAll";
+    })();
+  </script>
+</body>
+</html>
